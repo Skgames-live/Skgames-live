@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SK Games — Play. Compete. Repeat.</title>
+
+<style>
+:root{--bg:#050706;--panel:#0d1510;--panel2:#101d15;--green:#39ff75;--muted:#9bb2a1;--line:#1c3826;--white:#f1fff4}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#12351d 0,transparent 48%),var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+button{cursor:pointer;border:1px solid #2b7542;background:#12351e;color:var(--white);padding:11px 16px;border-radius:10px;font-weight:700;transition:.18s}
+button:hover{background:#1c512d;transform:translateY(-1px);border-color:var(--green)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+header{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,5vw,70px);border-bottom:1px solid var(--line);background:#050906eF;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.logo{display:flex;align-items:center;gap:9px;font-size:25px;font-weight:1000;letter-spacing:1px;color:var(--green);text-shadow:0 0 18px #39ff7566;cursor:pointer}.logo-mark{width:34px;height:34px;display:grid;place-items:center;border:1px solid #39ff75;border-radius:10px;background:linear-gradient(145deg,#153d23,#07140b);font-size:20px;box-shadow:0 0 14px #39ff7530}.logo span{color:white}
+nav{display:flex;gap:10px;align-items:center}nav button{background:transparent;border-color:transparent;color:#d7e9dc}
+main{max-width:1180px;margin:auto;padding:32px 20px 70px}
+.hero{text-align:center;padding:68px 16px 54px}.eyebrow{color:var(--green);font-weight:800;letter-spacing:4px;font-size:12px}
+h1{font-size:clamp(42px,8vw,82px);line-height:.98;margin:16px 0;color:#f3fff5;letter-spacing:-3px}h1 em{font-style:normal;color:var(--green);text-shadow:0 0 30px #39ff7550}
+.hero p{color:var(--muted);font-size:17px;line-height:1.6;max-width:620px;margin:20px auto 26px}
+.primary{background:var(--green);color:#041108;border-color:var(--green);padding:14px 22px}.primary:hover{background:#8bffab;color:#041108}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:32px 0 16px}.section-head h2{margin:0;font-size:25px}.section-head p{color:var(--muted);margin:5px 0 0;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.game-card{background:linear-gradient(145deg,#112017,#09100b);border:1px solid var(--line);border-radius:16px;padding:19px;min-height:190px;display:flex;flex-direction:column;transition:.2s}
+.game-card:hover{transform:translateY(-4px);border-color:#3b9b58;box-shadow:0 12px 35px #0008}
+.game-icon{font-size:32px;margin-bottom:15px}.game-card h3{margin:0 0 7px;font-size:17px}.game-card p{color:var(--muted);font-size:13px;line-height:1.45;margin:0 0 16px;flex:1}.game-card button{width:100%}
+.tag{font-size:10px;color:var(--green);letter-spacing:1.5px;font-weight:800;margin-bottom:8px}
+.page-title{margin:12px 0 8px;font-size:36px}.sub{color:var(--muted);margin:0 0 25px}
+.game-panel{background:linear-gradient(145deg,#101b13,#09100b);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,30px);max-width:760px;margin:22px auto}
+.center{text-align:center}.big{font-size:46px;margin:18px 0}.result{color:var(--green);font-weight:800;min-height:28px;margin:15px 0}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.choices button{font-size:25px;min-width:85px;padding:17px}
+.rps-choice{border-color:#eab308!important;box-shadow:0 0 7px #eab30866,inset 0 0 5px #eab30822}
+.rps-choice:hover,.rps-choice:focus-visible{border-color:#fde047!important;box-shadow:0 0 9px #eab308,0 0 19px #eab30888,inset 0 0 8px #eab30833}
+.ttt button{border-color:#ef4444;box-shadow:0 0 6px #ef444455,inset 0 0 5px #ef444422}
+.ttt button:hover,.ttt button:focus-visible{border-color:#f87171;box-shadow:0 0 9px #ef4444,0 0 18px #ef444477,inset 0 0 8px #ef444433}
+.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;max-width:420px;margin:20px auto}
+.memory-card{aspect-ratio:1;background:#14271a;border:1px solid #2c6840;border-radius:12px;font-size:clamp(22px,5vw,34px);display:grid;place-items:center}
+.memory-card.revealed{background:#1e442b;border-color:var(--green)}
+.ttt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:330px;margin:20px auto}
+.ttt button{aspect-ratio:1;font-size:40px;background:#102017;border:1px solid #326644}
+input{background:#07100a;color:white;border:1px solid #326644;border-radius:9px;padding:12px;font-size:16px;max-width:180px}
+.board{display:grid;grid-template-columns:repeat(8,1fr);width:min(92vw,440px);aspect-ratio:1;margin:20px auto;border:3px solid #477653}
+.square{border:0;border-radius:0;padding:0;display:grid;place-items:center;font-size:clamp(18px,5vw,34px);color:#111;transform:none!important;min-width:0;min-height:0}.piece{width:82%;height:82%;display:grid;place-items:center;line-height:1;pointer-events:none}.pawn-piece{font-size:clamp(23px,5.2vw,37px);font-weight:900}.pawn-piece.white-piece{color:#fff;text-shadow:0 1px 2px #111,1px 0 2px #111}.pawn-piece.black-piece{color:#111;text-shadow:0 1px 1px #fff8}.rook-meme{border-radius:9px;background:linear-gradient(145deg,#0b160e,#274a31);border:2px solid #39ff75;box-shadow:inset 0 0 0 2px #071009,0 0 7px #39ff7555;position:relative;font-size:clamp(22px,5vw,36px);font-weight:900}.rook-meme:before{content:attr(data-symbol);color:#f4fff5;text-shadow:0 2px 2px #000}.rook-meme:after{content:"SK";position:absolute;bottom:1px;left:0;right:0;font-size:clamp(5px,1.2vw,8px);font-weight:1000;letter-spacing:.5px;color:#39ff75}.rook-meme.black-piece{filter:brightness(.72) grayscale(.25)}.rook-meme.white-piece{filter:drop-shadow(0 0 2px #fff)}
+.light{background:#dce9d9}.dark{background:#54845d}.square{position:relative}.square.selected{outline:4px solid #39ff75;outline-offset:-4px;z-index:1}.square.legal-target:after{content:'';position:absolute;width:23%;aspect-ratio:1;border-radius:50%;background:rgba(18,35,24,.48);pointer-events:none}.square.capture-target:after{width:82%;height:82%;aspect-ratio:auto;border-radius:50%;background:transparent;border:5px solid rgba(18,35,24,.48);box-sizing:border-box}.chess-controls{margin-bottom:12px}.chess-elo{font-size:30px;font-weight:900;color:var(--green);text-shadow:0 0 12px #39ff7566}
+.info{color:var(--muted);font-size:13px;line-height:1.5}
+footer{text-align:center;border-top:1px solid var(--line);padding:25px;color:#708878;font-size:12px}
+.hidden{display:none!important}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:520px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}header{padding:0 14px}.logo{font-size:21px}nav button{padding:8px;font-size:12px}.grid{grid-template-columns:1fr 1fr}.game-card{padding:14px;min-height:190px}.hero{padding-top:48px}.section-head h2{font-size:21px}}
+@media(max-width:360px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="logo" onclick="home()"><span class="logo-mark" aria-label="The Rook logo">♜</span>SK <span>GAMES</span></div><nav><button onclick="home()">Home</button><button onclick="scrollGames()">Games</button></nav></header>
+<main>
+<section id="homePage">
+ <div class="hero"><div class="eyebrow">WELCOME TO YOUR ARCADE</div><h1>PLAY. <em>COMPETE.</em><br>REPEAT.</h1><p>Quick challenges, clever puzzles and classic games — all in one place. Pick a game and make your move.</p><button class="primary" onclick="scrollGames()">EXPLORE GAMES ↓</button></div>
+ <div class="section-head"><div><h2>🔥 Top SK Games</h2><p>Your next favourite game is one click away.</p></div></div>
+ <div class="game-card" style="margin:0 0 18px;min-height:auto">
+  <div class="tag">YOUR PLAYER STATS · THIS DEVICE</div>
+  <div class="grid stats-grid" style="grid-template-columns:repeat(5,minmax(0,1fr));gap:10px">
+   <div><div class="info">Games played</div><h2 id="statPlayed">0</h2></div>
+   <div><div class="info">Total score</div><h2 id="statScore">0</h2></div>
+   <div><div class="info">Average score</div><h2 id="statAverage">0</h2></div>
+   <div><div class="info">Skill points</div><h2 id="statPoints">0</h2></div>
+   <div><div class="info">Skill level</div><h2 id="statLevel">Beginner</h2></div>
+  </div>
+  <p class="info" style="margin-bottom:0">Stats are saved in this browser. They are not a live count of everyone visiting the website.</p>
+ </div>
+ <div class="grid" id="gameGrid"></div>
+ <div class="game-card" style="margin-top:16px;min-height:auto;max-width:100%;border-style:dashed;text-align:center;align-items:center"><div class="game-icon">♟️</div><div class="tag">COMING SOON</div><h3>Checkers</h3><p style="margin-bottom:0">A classic board game is on its way.</p></div>
+</section>
+<section id="gamePage" class="hidden"><button onclick="home()">← Back to all games</button><div class="center"><div class="tag">SK GAMES ARCADE</div><h2 class="page-title" id="gameTitle">Game</h2><p class="sub" id="gameDesc"></p></div><div class="game-panel" id="gameArea"></div></section>
+</main>
+<footer>© 2026 SK GAMES · Made for players who love to play.</footer>
+<script>
+
+/* Offline chess rules engine: legal moves, check, castling, en-passant and promotion. */
+(function(){
+ if(typeof window.Chess!=='undefined') return;
+ const files='abcdefgh';
+ const cloneBoard=b=>b.map(row=>row.map(p=>p?{...p}:null));
+ class ChessLite{
+  constructor(){this.reset()}
+  reset(){
+   this.b=Array.from({length:8},()=>Array(8).fill(null));
+   const back=['r','n','b','q','k','b','n','r'];
+   for(let c=0;c<8;c++){this.b[0][c]={type:back[c],color:'b'};this.b[1][c]={type:'p',color:'b'};this.b[6][c]={type:'p',color:'w'};this.b[7][c]={type:back[c],color:'w'}}
+   this.t='w';this.castle={K:true,Q:true,k:true,q:true};this.ep=null;this.half=0;this.full=1;this.history=[];this.positionCounts={};this._count();return this
+  }
+  _count(){const k=this.fenKey();this.positionCounts[k]=(this.positionCounts[k]||0)+1}
+  fenKey(){return this.b.map(row=>row.map(p=>p?p.color+p.type:'--').join('')).join('/')+this.t+JSON.stringify(this.castle)+JSON.stringify(this.ep)}
+  turn(){return this.t}
+  get(s){if(!/^[a-h][1-8]$/.test(s||''))return null;return this.b[8-Number(s[1])][files.indexOf(s[0])]||null}
+  board(){return cloneBoard(this.b)}
+  _attacked(r,c,by){
+   const at=(rr,cc)=>rr>=0&&rr<8&&cc>=0&&cc<8&&this.b[rr][cc]?.color===by;
+   const pawnDir=by==='w'?-1:1;
+   for(const dc of [-1,1])if(at(r-pawnDir,c+dc)&&this.b[r-pawnDir][c+dc].type==='p')return true;
+   for(const [dr,dc] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]])if(at(r+dr,c+dc)&&this.b[r+dr][c+dc].type==='n')return true;
+   for(const [dr,dc] of [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]])if(at(r+dr,c+dc)&&this.b[r+dr][c+dc].type==='k')return true;
+   for(const [dr,dc,types] of [[-1,-1,'bq'],[-1,1,'bq'],[1,-1,'bq'],[1,1,'bq'],[-1,0,'rq'],[1,0,'rq'],[0,-1,'rq'],[0,1,'rq']]){
+    let rr=r+dr,cc=c+dc;while(rr>=0&&rr<8&&cc>=0&&cc<8){const p=this.b[rr][cc];if(p){if(p.color===by&&types.includes(p.type))return true;break}rr+=dr;cc+=dc}
+   }
+   return false
+  }
+  _king(color){for(let r=0;r<8;r++)for(let c=0;c<8;c++)if(this.b[r][c]?.type==='k'&&this.b[r][c].color===color)return [r,c];return null}
+  in_check(color=this.t){const k=this._king(color);return !!k&&this._attacked(k[0],k[1],color==='w'?'b':'w')}
+  _pseudo(color=this.t){
+   const out=[],add=(r,c,rr,cc,extra={})=>{if(rr<0||rr>7||cc<0||cc>7)return;const p=this.b[rr][cc];if(p?.color===color)return;if(p?.type==='k')return;out.push({from:files[c]+(8-r),to:files[cc]+(8-rr),...extra})};
+   for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+    const p=this.b[r][c];if(!p||p.color!==color)continue;const t=p.type,dir=color==='w'?-1:1;
+    if(t==='p'){
+     const rr=r+dir;if(rr>=0&&rr<8&&!this.b[rr][c]){add(r,c,rr,c);if((color==='w'&&r===6)||(color==='b'&&r===1)){if(!this.b[r+2*dir][c])add(r,c,r+2*dir,c,{double:true})}}
+     for(const dc of [-1,1]){const cc=c+dc;if(rr>=0&&rr<8&&cc>=0&&cc<8){if(this.b[rr][cc]&&this.b[rr][cc].color!==color)add(r,c,rr,cc);else if(this.ep&&this.ep[0]===rr&&this.ep[1]===cc)add(r,c,rr,cc,{enPassant:true})}}
+    }else if(t==='n'){for(const [dr,dc] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]])add(r,c,r+dr,c+dc)}
+    else{
+     const dirs=t==='b'?[[1,1],[1,-1],[-1,1],[-1,-1]]:t==='r'?[[1,0],[-1,0],[0,1],[0,-1]]:[[1,1],[1,-1],[-1,1],[-1,-1],[1,0],[-1,0],[0,1],[0,-1]];
+     for(const [dr,dc] of dirs){let rr=r+dr,cc=c+dc;while(rr>=0&&rr<8&&cc>=0&&cc<8){const target=this.b[rr][cc];if(target?.color===color)break;add(r,c,rr,cc);if(target)break;if(t==='k')break;rr+=dr;cc+=dc}}
+     if(t==='k'&&r===(color==='w'?7:0)&&c===4&&!this.in_check(color)){
+      const rights=color==='w'?['K','Q']:['k','q'],enemy=color==='w'?'b':'w';
+      if(this.castle[rights[0]]&&!this.b[r][5]&&!this.b[r][6]&&this.b[r][7]?.type==='r'&&this.b[r][7].color===color&&!this._attacked(r,5,enemy)&&!this._attacked(r,6,enemy))out.push({from:files[c]+(8-r),to:'g'+(8-r),castle:'K'});
+      if(this.castle[rights[1]]&&!this.b[r][1]&&!this.b[r][2]&&!this.b[r][3]&&this.b[r][0]?.type==='r'&&this.b[r][0].color===color&&!this._attacked(r,3,enemy)&&!this._attacked(r,2,enemy))out.push({from:files[c]+(8-r),to:'c'+(8-r),castle:'Q'});
+     }
+    }
+   }
+   return out
+  }
+  _apply(m){
+   const fr=8-Number(m.from[1]),fc=files.indexOf(m.from[0]),tr=8-Number(m.to[1]),tc=files.indexOf(m.to[0]),p=this.b[fr][fc],captured=m.enPassant?this.b[fr][tc]:this.b[tr][tc];
+   const snap={b:cloneBoard(this.b),t:this.t,castle:{...this.castle},ep:this.ep,half:this.half,full:this.full,positionCounts:{...this.positionCounts}};
+   this.history.push(snap);this.b[tr][tc]=p;this.b[fr][fc]=null;
+   if(m.enPassant)this.b[fr][tc]=null;
+   if(m.castle){const rookFrom=m.castle==='K'?7:0,rookTo=m.castle==='K'?5:3;this.b[fr][rookTo]=this.b[fr][rookFrom];this.b[fr][rookFrom]=null}
+   if(p.type==='p'&&(tr===0||tr===7))this.b[tr][tc]={type:m.promotion||'q',color:p.color};
+   if(p.type==='k'){if(p.color==='w'){this.castle.K=false;this.castle.Q=false}else{this.castle.k=false;this.castle.q=false}}
+   if(p.type==='r'){if(m.from==='a1')this.castle.Q=false;if(m.from==='h1')this.castle.K=false;if(m.from==='a8')this.castle.q=false;if(m.from==='h8')this.castle.k=false}
+   if(captured?.type==='r'){if(m.to==='a1')this.castle.Q=false;if(m.to==='h1')this.castle.K=false;if(m.to==='a8')this.castle.q=false;if(m.to==='h8')this.castle.k=false}
+   this.ep=p.type==='p'&&Math.abs(tr-fr)===2?[(tr+fr)/2,tc]:null;
+   this.half=p.type==='p'||captured?0:this.half+1;if(this.t==='b')this.full++;this.t=this.t==='w'?'b':'w';this._count();
+   return {color:p.color,from:m.from,to:m.to,piece:p.type,captured:captured?.type||undefined,promotion:m.promotion,flags:m.castle?'k':m.enPassant?'e':captured?'c':'n'}
+  }
+  _legal(color=this.t){return this._pseudo(color).filter(m=>{const snap={b:cloneBoard(this.b),t:this.t,castle:{...this.castle},ep:this.ep,half:this.half,full:this.full,positionCounts:{...this.positionCounts}};this._apply(m);const ok=!this.in_check(color);this.b=snap.b;this.t=snap.t;this.castle=snap.castle;this.ep=snap.ep;this.half=snap.half;this.full=snap.full;this.positionCounts=snap.positionCounts;this.history.pop();return ok})}
+  moves(opts={}){let ms=this._legal();if(opts.square)ms=ms.filter(m=>m.from===opts.square);return opts.verbose?ms.map(m=>({...m,flags:m.castle?'k':m.enPassant?'e':this.get(m.to)?'c':'n',captured:m.enPassant?'p':this.get(m.to)?.type})):ms.map(m=>m.from+m.to)}
+  move(m){let candidate=this._legal().find(x=>x.from===m.from&&x.to===m.to);if(!candidate)return null;return this._apply({...candidate,promotion:m.promotion||'q'})}
+  undo(){const s=this.history.pop();if(!s)return null;this.b=s.b;this.t=s.t;this.castle=s.castle;this.ep=s.ep;this.half=s.half;this.full=s.full;this.positionCounts=s.positionCounts;return true}
+  in_checkmate(){return this.in_check()&&this._legal().length===0}
+  in_stalemate(){return !this.in_check()&&this._legal().length===0}
+  in_draw(){return this.in_stalemate()||this.half>=100||Object.values(this.positionCounts).some(n=>n>=3)||this.insufficient_material()}
+  insufficient_material(){const pieces=[];for(const row of this.b)for(const p of row)if(p&&p.type!=='k')pieces.push(p.type);return pieces.length===0||(pieces.length===1&&['b','n'].includes(pieces[0]))}
+  game_over(){return this.in_checkmate()||this.in_draw()}
+ }
+ window.Chess=ChessLite;
+})();
+
+const statsKey='skGamesPlayerStatsV1';
+function readStats(){try{return JSON.parse(localStorage.getItem(statsKey))||{played:0,score:0,points:0}}catch(e){return {played:0,score:0,points:0}}}
+window.playerStats=readStats();
+function saveStats(){try{localStorage.setItem(statsKey,JSON.stringify(playerStats))}catch(e){};renderStats()}
+function renderStats(){
+ const s=playerStats,level=s.points>=500?'Legend':s.points>=250?'Expert':s.points>=100?'Skilled':s.points>=30?'Rising':'Beginner';
+ if($('statPlayed'))$('statPlayed').textContent=s.played;
+ if($('statScore'))$('statScore').textContent=s.score;
+ if($('statAverage'))$('statAverage').textContent=s.played?(s.score/s.played).toFixed(1):'0';
+ if($('statPoints'))$('statPoints').textContent=s.points;
+ if($('statLevel'))$('statLevel').textContent=level;
+}
+function startTrackedGame(){playerStats.played++;saveStats()}
+function addGameScore(score){const n=Math.max(0,Math.floor(Number(score)||0));playerStats.score+=n;playerStats.points+=n;saveStats()}
+
+const games=[
+ {id:'rps',icon:'✊',name:'Rock Paper Scissors',desc:'Can you beat the computer?',tag:'CLASSIC'},
+ {id:'memory',icon:'🧠',name:'Memory Match',desc:'Flip cards and find every matching pair.',tag:'PUZZLE'},
+ {id:'reflex',icon:'⚡',name:'Reflex Rush',desc:'Wait for green, then react as fast as you can.',tag:'SKILL'},
+ {id:'snake',icon:'🐍',name:'Snake Game',desc:'Eat the food, grow longer, and avoid crashing.',tag:'ARCADE'},
+ {id:'ttt',icon:'⭕',name:'Tic-Tac-Toe',desc:'Play X against the computer.',tag:'CLASSIC'},
+ {id:'chess',icon:'♟️',name:'Chess Board',desc:'A classic chessboard for practicing moves.',tag:'STRATEGY'},
+ {id:'guess',icon:'🔢',name:'Number Guess',desc:'Find the secret number in as few tries as possible.',tag:'BRAIN'},
+ {id:'click',icon:'🖱️',name:'Click Sprint',desc:'How many times can you click in 10 seconds?',tag:'ARCADE'},
+ {id:'math',icon:'➗',name:'Math Blitz',desc:'Solve quick maths questions and build a streak.',tag:'BRAIN'}
+];
+const $=id=>document.getElementById(id);
+renderStats();$('gameGrid').innerHTML=games.map(g=>`<article class="game-card"><div class="game-icon">${g.icon}</div><div class="tag">${g.tag}</div><h3>${g.name}</h3><p>${g.desc}</p><button onclick="openGame('${g.id}')">PLAY NOW →</button></article>`).join('');
+function home(){ renderStats();$('homePage').classList.remove('hidden');$('gamePage').classList.add('hidden');window.scrollTo(0,0)}
+function scrollGames(){ $('gameGrid').scrollIntoView({behavior:'smooth',block:'start'})}
+function openGame(id){if(window.snakeTimer){clearInterval(window.snakeTimer);window.snakeTimer=null}startTrackedGame();const g=games.find(x=>x.id===id);$('homePage').classList.add('hidden');$('gamePage').classList.remove('hidden');$('gameTitle').textContent=g.name;$('gameDesc').textContent=g.desc;const area=$('gameArea');area.innerHTML='';window.scrollTo(0,0);({rps,memory,reflex,snake,ttt,chess,guess,click,math}[id])(area)}
+function rps(a){a.innerHTML=`<div class="center"><div class="big">✊ ✋ ✌️</div><p>Choose your move:</p><div class="row choices"><button class="rps-choice" onclick="playRps('Rock')">✊</button><button class="rps-choice" onclick="playRps('Paper')">✋</button><button class="rps-choice" onclick="playRps('Scissors')">✌️</button></div><div class="result" id="rpsResult">Make your choice!</div><p class="info" id="rpsScore">You 0 — 0 Computer</p></div>`;window.rpsScore=[0,0]}
+function playRps(p){let c=['Rock','Paper','Scissors'][Math.floor(Math.random()*3)],v=p===c?'Draw!':({Rock:'Scissors',Paper:'Rock',Scissors:'Paper'}[p]===c?'You win!':'Computer wins!');if(v==='You win!'){rpsScore[0]++;addGameScore(5)}if(v==='Computer wins!')rpsScore[1]++;$('rpsResult').textContent=`You: ${p} · Computer: ${c} — ${v}`;$('rpsScore').textContent=`You ${rpsScore[0]} — ${rpsScore[1]} Computer`}
+function memory(a){let icons=['🍉','🚀','🐼','⚽','🎧','🍕','🌟','🐸'];let deck=[...icons,...icons].sort(()=>Math.random()-.5),first=null,lock=false,moves=0,matched=0;a.innerHTML=`<div class="center"><p class="info">Find all 8 matching pairs.</p><b id="memMoves">Moves: 0</b><div class="memory-grid" id="memGrid"></div><div class="result" id="memResult"></div><button onclick="openGame('memory')">Restart</button></div>`;let grid=$('memGrid');deck.forEach((v,i)=>{let b=document.createElement('button');b.className='memory-card';b.textContent='?';b.onclick=()=>{if(lock||b.classList.contains('revealed')||b.dataset.done)return;b.textContent=v;b.classList.add('revealed');if(!first){first=b;return}moves++;$('memMoves').textContent='Moves: '+moves;if(first.textContent===v){first.dataset.done='1';b.dataset.done='1';matched++;first=null;if(matched===8){let pts=Math.max(5,100-moves*3);$('memResult').textContent=`You matched them all in ${moves} moves! +${pts} points 🎉`;addGameScore(pts)}}else{lock=true;let prev=first;first=null;setTimeout(()=>{prev.textContent='?';b.textContent='?';prev.classList.remove('revealed');b.classList.remove('revealed');lock=false},700)}};grid.appendChild(b)})}
+function reflex(a){a.innerHTML=`<div class="center"><p class="info">Press start. Wait until the panel turns green, then tap it as quickly as possible.</p><button id="refBtn" style="width:100%;min-height:170px;font-size:22px;background:#342018" onclick="refAction()">START</button><div class="result" id="refResult">Ready?</div><p class="info" id="refBest"></p></div>`;window.refState='idle';window.refTimer=null}
+function refAction(){let b=$('refBtn');if(refState==='idle'){refState='wait';b.textContent='WAIT FOR GREEN…';b.style.background='#71351e';refTimer=setTimeout(()=>{refState='go';window.refStart=performance.now();b.textContent='TAP NOW!';b.style.background='#146c34'},1000+Math.random()*3500)}else if(refState==='wait'){clearTimeout(refTimer);refState='idle';b.textContent='TOO SOON — TRY AGAIN';b.style.background='#342018';$('refResult').textContent='Wait for green before tapping.'}else if(refState==='go'){let t=Math.round(performance.now()-refStart);refState='idle';b.textContent='PLAY AGAIN';b.style.background='#342018';$('refResult').textContent=`Your reaction time: ${t} ms ⚡ · +${Math.max(1,Math.round(1000/Math.max(1,t)))} points`;addGameScore(Math.max(1,Math.round(1000/Math.max(1,t))))}}
+
+function snake(a){
+ const size=20,cell=18,canvasSize=size*cell;
+ a.innerHTML=`<div class="center">
+  <p class="info">Use the arrow keys or the touch controls. Eat the red food and don't hit the walls or yourself.</p>
+  <div style="max-width:360px;margin:0 auto">
+   <canvas id="snakeCanvas" width="${canvasSize}" height="${canvasSize}" aria-label="Snake game board" style="display:block;width:100%;height:auto;background:#07110b;border:2px solid #2d8a4b;border-radius:12px;touch-action:none"></canvas>
+  </div>
+  <div class="row" style="justify-content:center;gap:12px;margin:12px 0"><b id="snakeScore">Score: 0</b><span class="info" id="snakeStatus">Press Start</span></div>
+  <button class="primary" id="snakeStart" onclick="snakeStart()">START GAME</button>
+  <div style="display:grid;grid-template-columns:repeat(3,64px);gap:7px;justify-content:center;margin:16px auto 0">
+   <span></span><button onclick="snakeTurn(0,-1)" aria-label="Up">↑</button><span></span>
+   <button onclick="snakeTurn(-1,0)" aria-label="Left">←</button><button onclick="snakeTurn(0,1)" aria-label="Down">↓</button><button onclick="snakeTurn(1,0)" aria-label="Right">→</button>
+  </div>
+  <p class="info">Each food gives you 10 points. Press Space to pause.</p>
+ </div>`;
+ const canvas=$('snakeCanvas'),ctx=canvas.getContext('2d');
+ window.snakeTimer=null;window.snakeBody=[{x:9,y:10},{x:8,y:10},{x:7,y:10}];
+ window.snakeDir={x:1,y:0};window.snakeNext={x:1,y:0};
+ window.snakeFood={x:14,y:10};window.snakePoints=0;window.snakeRunning=false;window.snakeOver=false;
+ function placeFood(){let p;do{p={x:Math.floor(Math.random()*size),y:Math.floor(Math.random()*size)}}while(snakeBody.some(v=>v.x===p.x&&v.y===p.y));snakeFood=p}
+ function paint(){
+  ctx.fillStyle='#07110b';ctx.fillRect(0,0,canvasSize,canvasSize);
+  ctx.strokeStyle='rgba(75,150,90,.12)';ctx.lineWidth=1;
+  for(let i=0;i<=size;i++){ctx.beginPath();ctx.moveTo(i*cell,0);ctx.lineTo(i*cell,canvasSize);ctx.stroke();ctx.beginPath();ctx.moveTo(0,i*cell);ctx.lineTo(canvasSize,i*cell);ctx.stroke()}
+  ctx.fillStyle='#ff5555';ctx.beginPath();ctx.arc(snakeFood.x*cell+cell/2,snakeFood.y*cell+cell/2,cell*.36,0,Math.PI*2);ctx.fill();
+  snakeBody.forEach((p,i)=>{ctx.fillStyle=i===0?'#8cff9b':'#32c45b';ctx.fillRect(p.x*cell+1,p.y*cell+1,cell-2,cell-2)});
+  if(!snakeRunning&&snakeOver){ctx.fillStyle='rgba(0,0,0,.62)';ctx.fillRect(0,0,canvasSize,canvasSize);ctx.fillStyle='white';ctx.textAlign='center';ctx.font='bold 25px Arial';ctx.fillText('GAME OVER',canvasSize/2,canvasSize/2)}
+ }
+ function end(){snakeRunning=false;snakeOver=true;if(window.snakeTimer){clearInterval(window.snakeTimer);window.snakeTimer=null}$('snakeStatus').textContent='Game over!';$('snakeStart').textContent='PLAY AGAIN';addGameScore(snakePoints);paint()}
+ function tick(){
+  snakeDir=snakeNext;
+  const head={x:snakeBody[0].x+snakeDir.x,y:snakeBody[0].y+snakeDir.y};
+  const eating=head.x===snakeFood.x&&head.y===snakeFood.y;
+  const bodyToCheck=eating?snakeBody:snakeBody.slice(0,-1);
+  if(head.x<0||head.y<0||head.x>=size||head.y>=size||bodyToCheck.some(p=>p.x===head.x&&p.y===head.y)){end();return}
+  snakeBody.unshift(head);
+  if(eating){snakePoints+=10;$('snakeScore').textContent='Score: '+snakePoints;placeFood()}else snakeBody.pop();
+  paint();
+ }
+ window.snakeTurn=(x,y)=>{if(!snakeRunning)return;if(x===-snakeDir.x&&y===-snakeDir.y)return;snakeNext={x,y}};
+ window.snakeStart=()=>{if(snakeRunning){pause();return;}if(snakeOver){snakeBody=[{x:9,y:10},{x:8,y:10},{x:7,y:10}];snakeDir={x:1,y:0};snakeNext={x:1,y:0};snakePoints=0;snakeOver=false;placeFood();$('snakeScore').textContent='Score: 0'}snakeRunning=true;$('snakeStatus').textContent='Playing';$('snakeStart').textContent='PAUSE';if(window.snakeTimer)clearInterval(window.snakeTimer);window.snakeTimer=setInterval(tick,125);paint()};
+ function pause(){if(!snakeRunning)return;snakeRunning=false;if(window.snakeTimer){clearInterval(window.snakeTimer);window.snakeTimer=null}$('snakeStatus').textContent='Paused';$('snakeStart').textContent='RESUME'}
+ if(window.snakeKeyHandler)window.removeEventListener('keydown',window.snakeKeyHandler);
+ window.addEventListener('keydown',window.snakeKeyHandler=function(e){
+  if(!$('snakeCanvas'))return;
+  const keys={ArrowUp:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1],ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0]};
+  if(keys[e.key]){e.preventDefault();snakeTurn(...keys[e.key])}
+  if(e.code==='Space'){e.preventDefault();if(snakeRunning)pause();else if(!snakeOver)snakeStart()}
+ });
+ paint();
+}
+
+function ttt(a){
+ a.innerHTML=`<div class="center"><p class="info" id="tttStatus">Your turn — you are X.</p><div class="ttt" id="tttBoard"></div><button onclick="openGame('ttt')">Restart</button></div>`;
+ window.tttCells=Array(9).fill('');window.tttOver=false;window.tttBusy=false;
+ const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+ const winner=c=>lines.some(line=>line.every(i=>tttCells[i]===c));
+ const board=$('tttBoard');
+ function paint(){board.innerHTML='';tttCells.forEach((v,i)=>{let b=document.createElement('button');b.textContent=v;b.disabled=!!v||tttOver||tttBusy;b.style.color=v==='X'?'#ef4444':'#fff';b.onclick=()=>playerMove(i);board.appendChild(b)})}
+ function finish(){if(winner('X')){tttOver=true;$('tttStatus').textContent='You win! +10 points 🎉';addGameScore(10);paint();return true}
+  if(winner('O')){tttOver=true;$('tttStatus').textContent='Computer wins. Try again!';paint();return true}
+  if(tttCells.every(Boolean)){tttOver=true;$('tttStatus').textContent='Draw! +3 points';addGameScore(3);paint();return true}
+  return false}
+ function playerMove(i){if(tttOver||tttBusy||tttCells[i])return;tttCells[i]='X';if(finish())return;tttBusy=true;$('tttStatus').textContent='Computer is thinking…';paint();setTimeout(()=>{const move=bestMove();if(move>=0)tttCells[move]='O';tttBusy=false;if(!finish())$('tttStatus').textContent='Your turn — you are X.';paint()},350)}
+ function scoreBoard(){if(winner('O'))return 10;if(winner('X'))return -10;return 0}
+ function minimax(isMax,depth){let s=scoreBoard();if(s)return s-depth;if(tttCells.every(Boolean))return 0;
+  let best=isMax?-Infinity:Infinity;
+  for(let i=0;i<9;i++)if(!tttCells[i]){tttCells[i]=isMax?'O':'X';let val=minimax(!isMax,depth+1);tttCells[i]='';best=isMax?Math.max(best,val):Math.min(best,val)}
+  return best}
+ function bestMove(){let best=-Infinity,choice=-1;for(let i=0;i<9;i++)if(!tttCells[i]){tttCells[i]='O';let val=minimax(false,0);tttCells[i]='';if(val>best){best=val;choice=i}}return choice}
+ paint();
+}
+function chess(a){
+ if(typeof window.Chess==='undefined'){
+  a.innerHTML=`<div class="center"><h3>Chess rules could not load</h3><p class="info">Connect to the internet, reload SK Games, and open Chess again. The chess rules library is needed to validate legal moves.</p><button onclick="openGame('chess')">Retry</button></div>`;
+  return;
+ }
+ const eloKey='skGamesChessEloV2';
+ let elo=100;
+ try{const savedElo=localStorage.getItem(eloKey);if(savedElo!==null&&Number.isFinite(Number(savedElo)))elo=Number(savedElo)}catch(e){}
+ const bots=[
+  {id:'easy',name:'Martin · Easy',rating:600,depth:1},
+  {id:'medium',name:'1,000 Elo Player · Medium',rating:1000,depth:2},
+  {id:'hard',name:'2,000 Elo Player · Hard',rating:2000,depth:3},
+  {id:'impossible',name:'Magnus Carlsen · Impossible',rating:2800,depth:4}
+ ];
+ a.innerHTML=`<div class="center">
+  <div class="chess-controls">
+   <div><p class="info" style="margin-bottom:5px">YOUR ELO RATING</p><div class="chess-elo" id="chessElo">${elo}</div></div>
+   <label class="info" for="chessBot">CHOOSE YOUR AI OPPONENT</label>
+   <select id="chessBot" style="display:block;margin:7px auto 12px;background:#07100a;color:white;border:1px solid #326644;border-radius:9px;padding:11px;max-width:100%;font-size:15px">
+    ${bots.map(b=>`<option value="${b.id}">${b.name}${b.id==='impossible'?'':' · '+b.rating+' Elo'}</option>`).join('')}
+   </select>
+   <p class="info" id="chessBotInfo">You play White. The AI plays Black.</p>
+  </div>
+  <div class="board" id="chessBoard" aria-label="Chess board"></div>
+  <p class="info" id="chessInfo">Your turn — select a white piece.</p><p class="info">Select a piece to show legal moves: green-board dots mark empty destinations, and rings mark captures.</p>
+  <div class="row"><button onclick="openGame('chess')">New game</button></div>
+  <p class="info">Moves follow standard chess rules, including check, checkmate, castling, en passant and promotion. The Impossible bot is a strong computer opponent named as a playful Magnus Carlsen tier; it is not the real Magnus Carlsen.</p>
+ </div>`;
+ const game=new window.Chess();
+ let selected=null,gameOver=false,thinking=false,bot=bots[0];
+ const board=$('chessBoard');
+ const symbols={K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙',k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
+ function saveElo(){try{localStorage.setItem(eloKey,String(elo))}catch(e){};$('chessElo').textContent=elo}
+ function updateStatus(extra=''){
+  let s=extra;
+  if(game.in_checkmate())s='Checkmate! '+(game.turn()==='b'?'You win!':'The AI wins.');
+  else if(game.in_draw())s='Draw — the game is over.';
+  else if(game.in_check())s=(game.turn()==='w'?'Your king':'The AI king')+' is in check.';
+  else if(!s)s=game.turn()==='w'?'Your turn — select a white piece.':'AI is thinking…';
+  $('chessInfo').textContent=s;
+ }
+ function finishGame(){
+  if(!game.game_over())return false;
+  gameOver=true;
+  let result=game.in_checkmate()?(game.turn()==='b'?'win':'loss'):'draw';
+  // Elo changes use a standard expected-score formula against the selected bot tier.
+  const expected=1/(1+Math.pow(10,(bot.rating-elo)/400));
+  const actual=result==='win'?1:result==='loss'?0:0.5;
+  const change=Math.round(24*(actual-expected));
+  elo=Math.max(100,elo+change);saveElo();
+  if(result==='win'){addGameScore(20);updateStatus(`Checkmate — you win! +${change} Elo · +20 points`)}
+  else if(result==='loss')updateStatus(`The AI wins. ${change} Elo`);
+  else {addGameScore(5);updateStatus(`Draw! ${change>0?'+':''}${change} Elo · +5 points`)}
+  draw();return true;
+ }
+ function draw(){
+  board.innerHTML='';
+  for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+   const sq='abcdefgh'[c]+(8-r),piece=game.get(sq),b=document.createElement('button');
+   b.className='square '+((r+c)%2?'dark':'light');
+   b.dataset.square=sq;
+   if(piece){
+    const symbol=symbols[piece.color==='w'?piece.type.toUpperCase():piece.type];
+    const colorClass=piece.color==='w'?'white-piece':'black-piece';
+    const pieceClass=piece.type==='p'?'pawn-piece':'rook-meme';
+    b.innerHTML=`<span class="piece ${pieceClass} ${colorClass}" data-symbol="${symbol}" aria-label="${piece.color==='w'?'White':'Black'} ${({k:'king',q:'queen',r:'rook',b:'bishop',n:'knight',p:'pawn'})[piece.type]}">${piece.type==='p'?symbol:''}</span>`;
+   }else b.innerHTML='';
+   if(selected===sq)b.classList.add('selected');
+   if(selected){
+    const legalMove=game.moves({square:selected,verbose:true}).find(m=>m.to===sq);
+    if(legalMove){
+     b.classList.add('legal-target');
+     if(legalMove.captured)b.classList.add('capture-target');
+    }
+   }
+   b.disabled=gameOver||thinking||game.turn()!=='w';
+   b.onclick=()=>tapSquare(sq);
+   board.appendChild(b);
+  }
+ }
+ function tapSquare(sq){
+  if(gameOver||thinking||game.turn()!=='w')return;
+  const piece=game.get(sq);
+  if(selected){
+   let move=null;
+   try{move=game.move({from:selected,to:sq,promotion:'q'})}catch(e){}
+   if(move){
+    selected=null;draw();
+    if(finishGame())return;
+    updateStatus(game.in_check()?'AI is in check — thinking…':'AI is thinking…');
+    thinking=true;draw();
+    setTimeout(aiMove,180);
+    return;
+   }
+  }
+  if(piece&&piece.color==='w'){selected=sq;updateStatus('Selected '+piece.type.toUpperCase()+'. Choose a highlighted legal square.')}
+  else {selected=null;updateStatus('That is not a legal move. Select one of your white pieces.')}
+  draw();
+ }
+ function evaluate(){
+  const values={p:100,n:320,b:335,r:500,q:900,k:20000};
+  let score=0;
+  const boardNow=game.board();
+  for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+   const p=boardNow[r][c];if(!p)continue;
+   const v=values[p.type]+(p.type==='p'?(p.color==='b'?r:7-r)*5:0);
+   score+=(p.color==='b'?v:-v);
+  }
+  return score;
+ }
+ function search(depth,alpha,beta,maximizing){
+  if(depth===0||game.game_over())return evaluate();
+  const moves=game.moves({verbose:true});
+  // Order captures first to improve alpha-beta pruning.
+  moves.sort((x,y)=>(y.captured?1:0)-(x.captured?1:0));
+  if(maximizing){
+   let best=-Infinity;
+   for(const m of moves){game.move(m);best=Math.max(best,search(depth-1,alpha,beta,false));game.undo();alpha=Math.max(alpha,best);if(beta<=alpha)break}
+   return best;
+  }else{
+   let best=Infinity;
+   for(const m of moves){game.move(m);best=Math.min(best,search(depth-1,alpha,beta,true));game.undo();beta=Math.min(beta,best);if(beta<=alpha)break}
+   return best;
+  }
+ }
+ function aiMove(){
+  if(gameOver)return;
+  const moves=game.moves({verbose:true});
+  if(!moves.length){thinking=false;finishGame();return}
+  let chosen=null,best=-Infinity;
+  for(const m of moves){
+   game.move(m);
+   const value=search(bot.depth-1,-Infinity,Infinity,false);
+   game.undo();
+   const jitter=bot.depth===1?Math.random()*90:bot.depth===2?Math.random()*22:Math.random()*3;
+   if(value+jitter>best){best=value+jitter;chosen=m}
+  }
+  if(chosen)game.move({from:chosen.from,to:chosen.to,promotion:'q'});
+  thinking=false;selected=null;draw();
+  if(!finishGame())updateStatus(game.in_check()?'Your king is in check — make a legal response.':'Your turn — select a white piece.');
+  draw();
+ }
+ $('chessBot').onchange=()=>{
+  bot=bots.find(b=>b.id===$('chessBot').value)||bots[0];
+  $('chessBotInfo').textContent=`${bot.name} · estimated bot strength ${bot.rating} Elo. You play White.`;
+  // A difficulty change starts a clean game so the rating expectation stays fair.
+  const choice=$('chessBot').value;
+  game.reset();selected=null;gameOver=false;thinking=false;
+  draw();updateStatus('New game started. Your turn.');
+ };
+ bot=bots[0];
+ $('chessBotInfo').textContent=`${bot.name} · estimated bot strength ${bot.rating} Elo. You play White.`;
+ draw();updateStatus('Your turn — select a white piece.');
+}
+function guess(a){let secret=Math.floor(Math.random()*100)+1;a.innerHTML=`<div class="center"><p>I'm thinking of a number from 1 to 100.</p><input id="guessInput" type="number" min="1" max="100" placeholder="Your guess"><button id="guessSubmit" onclick="makeGuess()">GUESS</button><div class="result" id="guessResult"></div><p class="info" id="guessTries">Attempts: 0</p><button onclick="openGame('guess')">New number</button></div>`;window.guessSecret=secret;window.guessTries=0;window.guessSolved=false}
+function makeGuess(){if(guessSolved)return;let n=Number($('guessInput').value);if(!n||n<1||n>100){$('guessResult').textContent='Enter a number from 1 to 100.';return}guessTries++;$('guessTries').textContent='Attempts: '+guessTries;if(n===guessSecret){guessSolved=true;let pts=Math.max(2,30-guessTries*3);$('guessResult').textContent=`Correct! +${pts} points 🎉`;addGameScore(pts);$('guessSubmit').disabled=true;$('guessInput').disabled=true}else $('guessResult').textContent=n<guessSecret?'Too low — try higher!':'Too high — try lower!';$('guessInput').value=''}
+function click(a){a.innerHTML=`<div class="center"><p class="info">Click the button as many times as you can in 10 seconds.</p><div class="big" id="clickCount">0</div><button class="primary" id="clickBtn" onclick="clickHit()">START</button><div class="result" id="clickResult">Ready?</div></div>`;window.clickMode='ready';window.clickCount=0}
+function clickHit(){if(clickMode==='ready'){clickMode='playing';clickCount=0;$('clickBtn').textContent='CLICK!';$('clickCount').textContent='0';$('clickResult').textContent='GO!';window.clickEnd=setTimeout(()=>{clickMode='done';$('clickBtn').textContent='PLAY AGAIN';$('clickResult').textContent=`Time! Your score: ${clickCount} clicks · +${clickCount} points.`;addGameScore(clickCount)},10000)}else if(clickMode==='playing'){clickCount++;$('clickCount').textContent=clickCount}else{clearTimeout(clickEnd);click($('gameArea'))}}
+function math(a){a.innerHTML=`<div class="center"><p class="info">Answer as many as you can. Each correct answer earns one point.</p><div class="big" id="mathQuestion"></div><input id="mathAnswer" type="number" placeholder="Answer"><button onclick="mathCheck()">SUBMIT</button><div class="result" id="mathResult"></div><p id="mathScore">Score: 0</p><button onclick="openGame('math')">Restart</button></div>`;window.mathScore=0;mathNext()}
+function mathNext(){let x=Math.floor(Math.random()*15)+1,y=Math.floor(Math.random()*15)+1,op=Math.random()<.5?'+':'×';window.mathCorrect=op==='+'?x+y:x*y;$('mathQuestion').textContent=`${x} ${op} ${y} = ?`;$('mathAnswer').value=''}
+function mathCheck(){if($('mathAnswer').value==='')return;if(Number($('mathAnswer').value)===mathCorrect){mathScore++;$('mathResult').textContent='Correct! +1';addGameScore(1);}else $('mathResult').textContent='Not quite. The correct answer was '+mathCorrect+'.';$('mathScore').textContent='Score: '+mathScore;mathNext()}
+</script>
+</body>
+</html>
