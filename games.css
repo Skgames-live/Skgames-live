@@ -1,0 +1,11 @@
+.tic-board{display:grid;grid-template-columns:repeat(3,48px);gap:5px;margin-top:20px}
+.tic-board button{height:48px;border:1px solid #343846;background:#0b0d14;color:var(--lime);font-family:Oxanium,sans-serif;font-size:24px;cursor:pointer}
+.tic-board button:hover:not(:disabled){border-color:var(--lime)}
+.memory-board{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:20px}
+.memory-card{min-height:48px;border:1px solid #343846;background:#0b0d14;color:var(--lime);font-size:22px;cursor:pointer}
+.memory-card.matched{border-color:var(--lime);opacity:.55;cursor:default}
+.mini-reset,.reaction-button{height:38px;padding:0 13px;font-size:12px;cursor:pointer}
+.reaction-button{margin-top:20px}
+.reaction-button.waiting{border-color:var(--pink);color:var(--pink)}
+.reaction-button.go{border-color:var(--lime);background:var(--lime);color:var(--bg)}
+@media(max-width:800px){.games-grid{grid-template-columns:1fr}}

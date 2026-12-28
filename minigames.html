@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mini Games — Skgames-live</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2218%22 fill=%22%23bcff39%22/><text x=%2250%22 y=%2270%22 text-anchor=%22middle%22 font-size=%2260%22 font-family=%22Arial%22 font-weight=%22900%22 fill=%22%23090a10%22>S</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="games.css">
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="index.html"><span class="brand-mark">S</span><span>SKGAMES-LIVE</span></a>
+    <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+    <div class="nav-links">
+      <a href="index.html">Home</a><a href="community.html">Community</a>
+      <a class="active" href="minigames.html">Mini Games</a><a href="news.html">News</a>
+    </div>
+    <button class="avatar-button" aria-label="Profile"><span>7</span></button>
+  </nav>
+  <main>
+    <header class="page-hero">
+      <span class="kicker">PICK YOUR GAME</span>
+      <h1>MINI GAMES</h1>
+      <p>Take a quick break, challenge your friends, and chase a new high score.</p>
+    </header>
+    <section class="content-grid games-grid">
+      <article class="community-card game-card">
+        <span class="tag">PLAY NOW</span>
+        <h3>Rock Paper Scissors</h3>
+        <p>Choose your move and see if you can beat the arena.</p>
+        <div class="rps-buttons" aria-label="Choose rock, paper, or scissors">
+          <button class="button ghost rps-choice" data-choice="rock">✊ Rock</button>
+          <button class="button ghost rps-choice" data-choice="paper">✋ Paper</button>
+          <button class="button ghost rps-choice" data-choice="scissors">✌️ Scissors</button>
+        </div>
+        <p class="game-result" aria-live="polite">Pick a move to play!</p>
+      </article>
+      <article class="community-card game-card">
+        <span class="tag">COMING SOON</span>
+        <h3>Tic-Tac-Toe</h3>
+        <p>Line up three symbols before your opponent does.</p>
+        <div class="tic-board" aria-label="Tic-Tac-Toe board">
+          <button data-cell="0" aria-label="Cell 1"></button><button data-cell="1" aria-label="Cell 2"></button><button data-cell="2" aria-label="Cell 3"></button>
+          <button data-cell="3" aria-label="Cell 4"></button><button data-cell="4" aria-label="Cell 5"></button><button data-cell="5" aria-label="Cell 6"></button>
+          <button data-cell="6" aria-label="Cell 7"></button><button data-cell="7" aria-label="Cell 8"></button><button data-cell="8" aria-label="Cell 9"></button>
+        </div>
+        <p class="game-result" id="tic-result" aria-live="polite">Your turn — you are X.</p>
+        <button class="button ghost mini-reset" id="tic-reset">New game</button>
+      </article>
+      <article class="community-card game-card">
+        <span class="tag">PLAY NOW</span>
+        <h3>Memory Match</h3>
+        <p>Flip the cards, find the pairs, and beat the clock.</p>
+        <div class="memory-board" aria-label="Memory Match cards"></div>
+        <p class="game-result" id="memory-result" aria-live="polite">Moves: 0</p>
+        <button class="button ghost mini-reset" id="memory-reset">Shuffle cards</button>
+      </article>
+      <article class="community-card game-card">
+        <span class="tag">PLAY NOW</span>
+        <h3>Reaction Rush</h3>
+        <p>Test your reflexes in a fast click challenge.</p>
+        <button class="button ghost reaction-button" id="reaction-button">Start reaction test</button>
+        <p class="game-result" id="reaction-result" aria-live="polite">Get ready to react!</p>
+      </article>
+      <article class="community-card game-card">
+        <span class="tag">COMING SOON</span>
+        <h3>Quick Math</h3>
+        <p>Solve the equation before the countdown runs out.</p>
+      </article>
+    </section>
+  </main>
+  <footer>
+    <a class="brand" href="index.html"><span class="brand-mark">S</span><span>SKGAMES-LIVE</span></a>
+    <p>© 2026 Skgames-live · Owned by Skgames-live</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
